@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#111a2b">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -76,69 +77,70 @@
 <title>Kiran Chettri Official | Personal Website & Tally AI Tutor</title>
 <style>
 :root {
-  --bg: #f4f6fa;
+  --bg: #f4f7fc;
   --panel: #ffffff;
   --panel2: #f8fafc;
-  --text: #172033;
-  --muted: #758096;
-  --line: #e7ebf2;
-  --brand: #6658e8;
-  --brand2: #887cf4;
-  --brand-dark: #5142d7;
-  --soft: #efedff;
-  --green: #149b72;
-  --green-soft: #eefbf6;
-  --green-line: #c7efdf;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --brand: #2563eb;
+  --brand2: #3b82f6;
+  --brand-dark: #1d4ed8;
+  --soft: #eff6ff;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-line: #a7f3d0;
   --warn-bg: #fffbeb;
   --warn-line: #fcd34d;
   --warn-text: #92400e;
-  --kbd-bg: #eef1f6;
-  --shadow: 0 12px 35px rgba(25,35,65,.07);
-  --shadow-sm: 0 4px 14px rgba(25,35,65,.05);
+  --kbd-bg: #f1f5f9;
+  --shadow: 0 10px 30px rgba(37,99,235,.07);
+  --shadow-sm: 0 4px 14px rgba(15,23,42,.05);
 }
 body.dark {
-  --bg: #0d1422;
-  --panel: #151f30;
-  --panel2: #111a29;
-  --text: #edf1fa;
-  --muted: #9aa7bc;
-  --line: #29364a;
-  --soft: #29264c;
-  --green: #2dd4a5;
-  --green-soft: #102a24;
-  --green-line: #1f5446;
+  --bg: #0b1120;
+  --panel: #131c31;
+  --panel2: #0f172a;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #23314d;
+  --soft: #172554;
+  --green: #34d399;
+  --green-soft: #064e3b;
+  --green-line: #065f46;
   --warn-bg: #2a210a;
   --warn-line: #9a6700;
   --warn-text: #fde68a;
-  --kbd-bg: #243248;
+  --kbd-bg: #1e293b;
   --shadow: 0 12px 35px rgba(0,0,0,.35);
   --shadow-sm: 0 4px 14px rgba(0,0,0,.22);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Nirmala UI", "Mangal", sans-serif;
+  overflow-x: hidden;
+  font: 14.5px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Nirmala UI", "Mangal", sans-serif;
 }
 button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 svg.ic {
-  width: 19px; height: 19px;
+  width: 20px; height: 20px;
   stroke: currentColor; fill: none;
-  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   flex: none;
 }
-svg.ic-sm { width: 15px; height: 15px; stroke-width: 2; }
+svg.ic-sm { width: 16px; height: 16px; stroke-width: 2; }
 svg.ic-lg { width: 22px; height: 22px; }
 
-/* App Shell (matches tally_learning_ui.html) */
-.app { min-height: 100vh; display: grid; grid-template-columns: 254px 1fr; }
+/* App Shell */
+.app { min-height: 100vh; display: grid; grid-template-columns: 256px minmax(0, 1fr); }
 .sidebar {
-  background: #111a2b;
-  color: #e8ecf7;
+  background: #0f172a;
+  color: #e2e8f0;
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
@@ -148,35 +150,40 @@ svg.ic-lg { width: 22px; height: 22px; }
   height: 100vh;
   overflow-y: auto;
   z-index: 20;
+  border-right: 1px solid #1e293b;
 }
 .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px; }
 .brand-mark {
-  width: 40px; height: 40px; border-radius: 13px;
-  background: linear-gradient(135deg, #8174ff, #5142d7);
+  width: 42px; height: 42px; border-radius: 13px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
   display: grid; place-items: center;
   color: #fff; font-weight: 900; font-size: 19px; flex: none;
-  box-shadow: 0 6px 18px rgba(102,88,232,.35);
+  box-shadow: 0 6px 18px rgba(37,99,235,.35);
 }
-.brand strong { display: block; font-size: 15.5px; letter-spacing: .1px; line-height: 1.2; }
-.brand small { color: #9ba6bb; font-size: 10.5px; letter-spacing: .6px; }
+.brand strong { display: block; font-size: 15.5px; letter-spacing: .1px; line-height: 1.2; color: #fff; }
+.brand small { color: #94a3b8; font-size: 10.5px; letter-spacing: .6px; }
 
 .nav-label {
   font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px;
-  color: #77849c; padding: 0 12px; margin: 4px 0 8px; font-weight: 700;
+  color: #64748b; padding: 0 12px; margin: 4px 0 8px; font-weight: 700;
 }
-.nav { display: grid; gap: 5px; }
+.nav { display: grid; gap: 6px; }
 .nav button {
-  border: 0; background: transparent; color: #aeb8ca;
-  text-align: left; padding: 11px 13px; border-radius: 11px;
-  display: flex; align-items: center; gap: 12px; font-weight: 550;
-  transition: background .15s, color .15s;
+  border: 0; background: transparent; color: #94a3b8;
+  text-align: left; padding: 11px 13px; border-radius: 12px;
+  display: flex; align-items: center; gap: 12px; font-weight: 600;
+  transition: background .18s, color .18s, transform .15s, box-shadow .18s;
 }
-.nav button:hover, .nav button.active { background: #252e49; color: #fff; }
-.nav button.active { box-shadow: inset 3px 0 #887cf4; }
+.nav button:hover { background: rgba(59,130,246,.14); color: #fff; }
+.nav button.active {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(37,99,235,.35);
+}
 .nav .nav-badge {
   margin-left: auto; font-size: 10.5px; font-weight: 700;
-  background: #2d3857; color: #d5dcf2;
-  padding: 2px 7px; border-radius: 99px;
+  background: rgba(255,255,255,.14); color: #e2e8f0;
+  padding: 2px 8px; border-radius: 99px;
 }
 .nav button.active .nav-badge { background: rgba(136,124,244,.3); color: #fff; }
 
@@ -289,58 +296,69 @@ svg.ic-lg { width: 22px; height: 22px; }
 .heading h1 { font-size: 27px; letter-spacing: -.7px; margin: 0 0 4px; line-height: 1.2; }
 .heading p { margin: 0; color: var(--muted); font-size: 13.5px; }
 .primary {
-  border: 0; border-radius: 11px; background: var(--brand); color: #fff;
-  padding: 10px 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
-  box-shadow: 0 7px 16px rgba(102,88,232,.2); transition: background .15s;
+  border: 0; border-radius: 12px; background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff;
+  padding: 11px 18px; min-height: 42px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 18px rgba(37,99,235,.22); transition: transform .14s, filter .15s;
 }
-.primary:hover { background: var(--brand-dark); }
+.primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
 .secondary {
-  border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
-  padding: 9px 13px; color: var(--text); font-weight: 650;
-  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  padding: 10px 14px; min-height: 40px; color: var(--text); font-weight: 650;
+  display: inline-flex; align-items: center; gap: 7px; transition: border-color .15s, color .15s;
 }
 .secondary:hover { border-color: var(--brand); color: var(--brand); }
 
-/* Hero */
-.hero {
-  background: linear-gradient(115deg, #211d59, #5146b9 58%, #796df0);
-  border-radius: 20px; padding: 28px 30px; color: #fff;
-  position: relative; overflow: hidden;
-  box-shadow: 0 14px 30px rgba(69,56,164,.18);
+/* Hero Banner Carousel (5s auto-slide side-by-side) */
+.hero-carousel {
+  position: relative; border-radius: 22px; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--line);
+  box-shadow: 0 14px 32px rgba(37,99,235,.14);
 }
-.hero:after {
-  content: ""; position: absolute; width: 260px; height: 260px;
-  border: 1px solid rgba(255,255,255,.16); border-radius: 50%;
-  right: 7%; top: -135px;
-  box-shadow: 0 0 0 30px rgba(255,255,255,.05), 0 0 0 65px rgba(255,255,255,.04);
+.hero-track {
+  display: flex; width: 100%;
+  transition: transform .55s cubic-bezier(.22,.61,.36,1);
 }
-.hero-content { position: relative; z-index: 1; max-width: 640px; }
-.hero .tag {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 700; letter-spacing: .5px;
-  color: #e4e1ff; background: rgba(255,255,255,.14);
-  border: 1px solid rgba(255,255,255,.2); padding: 5px 10px; border-radius: 20px;
+.hero-slide {
+  flex: 0 0 100%; width: 100%; display: block;
 }
-.hero h2 { font-size: 26px; line-height: 1.22; margin: 16px 0 8px; letter-spacing: -.5px; }
-.hero p { color: #e2e0ff; margin: 0 0 19px; font-size: 14px; }
-.hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero .primary { background: #fff; color: #4c40c1; box-shadow: none; }
-.hero .primary:hover { background: #f3f2ff; }
-.hero .ghost {
-  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
-  color: #fff; border-radius: 11px; padding: 10px 15px; font-weight: 650;
-  display: inline-flex; align-items: center; gap: 7px;
+.hero-slide img {
+  width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; display: block;
+}
+.hc-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%; border: 0;
+  background: rgba(15,23,42,.55); color: #fff;
+  display: grid; place-items: center; backdrop-filter: blur(4px);
+  transition: background .15s; z-index: 3;
+}
+.hc-nav:hover { background: rgba(37,99,235,.9); }
+.hc-prev { left: 12px; }
+.hc-next { right: 12px; }
+.hc-dots {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 7px; padding: 5px 10px; border-radius: 99px;
+  background: rgba(15,23,42,.45); backdrop-filter: blur(4px); z-index: 3;
+}
+.hc-dot {
+  width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0;
+  background: rgba(255,255,255,.55); transition: width .2s, background .2s;
+}
+.hc-dot.active { width: 22px; background: #fff; }
+@media (max-width: 720px) {
+  .hero-carousel { border-radius: 16px; }
+  .hc-nav { width: 32px; height: 32px; }
 }
 
 /* Stats, Quick Access, Cards */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0 26px; }
 .stat, .card {
   background: var(--panel); border: 1px solid var(--line);
-  border-radius: 15px; box-shadow: var(--shadow);
+  border-radius: 18px; box-shadow: var(--shadow);
 }
 .stat { padding: 16px 17px; display: flex; align-items: center; gap: 13px; }
 .stat-icon {
-  width: 42px; height: 42px; border-radius: 12px;
+  width: 44px; height: 44px; border-radius: 13px;
   background: var(--soft); color: var(--brand);
   display: grid; place-items: center; flex: none;
 }
@@ -349,24 +367,24 @@ svg.ic-lg { width: 22px; height: 22px; }
 .stat small { color: var(--muted); font-size: 12px; }
 
 .section-head { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 13px; }
-.section-head h3 { font-size: 16px; margin: 0; }
+.section-head h3 { font-size: 16.5px; margin: 0; font-weight: 750; }
 .link {
   color: var(--brand); font-weight: 700; border: 0; background: none;
   display: inline-flex; align-items: center; gap: 5px;
 }
 .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
 .quick {
-  padding: 16px; display: flex; gap: 12px; align-items: center;
+  padding: 16px; min-height: 76px; display: flex; gap: 12px; align-items: center;
   text-align: left; color: var(--text); width: 100%;
-  transition: transform .15s, border-color .15s;
+  transition: transform .16s, border-color .16s, box-shadow .16s;
 }
-.quick:hover { transform: translateY(-2px); border-color: #c5beff; }
-.quick strong { display: block; font-size: 13.5px; }
-.quick small { color: var(--muted); font-size: 11.5px; }
+.quick:hover { transform: translateY(-2px); border-color: #93c5fd; box-shadow: 0 10px 24px rgba(37,99,235,.12); }
+.quick strong { display: block; font-size: 13.8px; }
+.quick small { color: var(--muted); font-size: 11.8px; }
 
 .lesson-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .lesson { padding: 17px; cursor: pointer; transition: .16s; text-align: left; color: var(--text); width: 100%; }
-.lesson:hover { border-color: #c5beff; transform: translateY(-2px); }
+.lesson:hover { border-color: #93c5fd; transform: translateY(-2px); }
 .lesson-top { display: flex; justify-content: space-between; align-items: center; }
 .file-icon {
   width: 40px; height: 40px; border-radius: 11px;
@@ -959,34 +977,56 @@ tbody tr:hover { background: var(--soft); }
   .notes-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
-  .app { display: block; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .app { display: block; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   .sidebar {
-    position: fixed; top: auto; bottom: 0; left: 0; right: 0;
-    height: calc(64px + env(safe-area-inset-bottom));
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-    display: block; border-top: 1px solid #2b354d; z-index: 50;
+    position: fixed; top: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 12px; right: 12px;
+    height: 66px; padding: 6px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(37,99,235,.14);
+    box-shadow: 0 12px 32px rgba(15,23,42,.15);
+    display: block; z-index: 50;
+  }
+  body.dark .sidebar {
+    background: rgba(19,28,49,.95);
+    border-color: rgba(59,130,246,.22);
   }
   .brand, .nav-label, .side-progress, .side-bottom, .profile { display: none; }
-  .nav { display: flex; justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x; height: 100%; gap: 4px; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav button {
-    flex: 0 0 auto; min-width: 58px; padding: 6px 6px; flex-direction: column; gap: 3px;
-    font-size: 10px; justify-content: center; text-align: center;
+  .nav {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    height: 100%; gap: 4px; align-items: center;
   }
-  .nav button.active { box-shadow: inset 0 2.5px #887cf4; }
+  .nav button {
+    min-width: 0; height: 100%; padding: 5px 2px;
+    border-radius: 16px; flex-direction: column; gap: 3px;
+    font-size: 10.5px; font-weight: 700;
+    justify-content: center; text-align: center;
+    color: #64748b;
+  }
+  .nav button svg.ic { width: 19px; height: 19px; }
+  .nav button.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(37,99,235,.32);
+    transform: translateY(-1px);
+  }
   .nav .nav-badge { display: none; }
-  .topbar { height: 60px; padding: 0 13px; }
+  .topbar { height: 60px; padding: 0 12px; }
   .crumb { display: none; }
   .top-search { margin-left: 0; max-width: none; }
-  .content { padding: 18px 13px 26px; }
+  .content { padding: 16px 13px 26px; }
   .heading h1 { font-size: 22px; }
-  .hero { padding: 20px 18px; border-radius: 16px; }
+  .hero { padding: 20px 18px; border-radius: 18px; }
   .hero h2 { font-size: 21px; }
   .stats { gap: 9px; }
-  .stat { padding: 12px 11px; gap: 9px; }
+  .stat { padding: 12px 11px; gap: 9px; border-radius: 15px; }
   .stat strong { font-size: 16px; }
   .quick-grid, .lesson-list, .notes-grid, .suggestions { grid-template-columns: 1fr; }
-  .session { padding: 16px 13px; border-radius: 14px; }
+  .session { padding: 16px 13px; border-radius: 16px; }
   .session h2 { font-size: 18.5px; }
   .session-nav { flex-direction: column; }
   .sn-btn { width: 100%; text-align: center; }
@@ -994,7 +1034,7 @@ tbody tr:hover { background: var(--soft); }
   .chat-shell { height: calc(100vh - 210px); min-height: 410px; }
   .chat-body { padding: 13px; }
   .message { max-width: 92%; }
-  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 
 
@@ -1040,14 +1080,15 @@ tbody tr:hover { background: var(--soft); }
 .ask-ai-inline:hover { filter: brightness(1.06); }
 .ask-ai-fab {
   position: fixed; right: 20px; bottom: 22px; z-index: 60;
-  display: inline-flex; align-items: center; gap: 7px;
-  background: linear-gradient(135deg, #6658e8, #0b6b63); color: #fff; text-decoration: none;
-  padding: 12px 18px; border-radius: 99px; font-size: 13.5px; font-weight: 800;
-  box-shadow: 0 12px 28px rgba(15,23,42,.3);
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; text-decoration: none;
+  padding: 13px 20px; border-radius: 99px; font-size: 14px; font-weight: 800;
+  box-shadow: 0 12px 28px rgba(37,99,235,.35);
+  transition: transform .16s, box-shadow .16s;
 }
-.ask-ai-fab:hover { transform: translateY(-2px); }
+.ask-ai-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(37,99,235,.42); }
 @media (max-width: 720px) {
-  .ask-ai-fab { bottom: calc(74px + env(safe-area-inset-bottom)); right: 14px; padding: 10px 15px; font-size: 12.5px; }
+  .ask-ai-fab { bottom: calc(86px + env(safe-area-inset-bottom)); right: 14px; padding: 11px 16px; font-size: 13px; }
 }
 
 
@@ -1221,28 +1262,24 @@ body.dark .sample-disclaimer { background: #3b0d14; border-color: #991b1b; color
       <div class="nav-label">Workspace</div>
       <nav class="nav" id="mainNav">
         <button class="active" data-page="home" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span>Home</span>
         </button>
         <button data-page="notes" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           <span>Sessions</span>
           <span class="nav-badge">17</span>
         </button>
         <button data-page="reports" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>Reports</span>
         </button>
         <button data-page="chat" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
           <span>AI Tutor</span>
         </button>
-        <button data-page="settings" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.65 1.65 0 0 0-1.8-.3 1.65 1.65 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.65 1.65 0 0 0-1-1.5 1.65 1.65 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.65 1.65 0 0 0 .3-1.8 1.65 1.65 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.65 1.65 0 0 0 1.5-1 1.65 1.65 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.65 1.65 0 0 0 1.8.3H9a1.65 1.65 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.65 1.65 0 0 0 1 1.5 1.65 1.65 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.65 1.65 0 0 0-.3 1.8V9a1.65 1.65 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.65 1.65 0 0 0-1.5 1z"/></svg>
-          <span>Settings</span>
-        </button>
         <button data-page="saved" type="button">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
           <span>Saved</span>
           <span class="nav-badge" id="savedBadge">0</span>
         </button>
@@ -1303,21 +1340,28 @@ body.dark .sample-disclaimer { background: #3b0d14; border-color: #991b1b; color
           </button>
         </div>
 
-        <div class="hero">
-          <div class="hero-content">
-            <span class="tag">
-              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
-              COMPLETE OFFLINE TALLY ERP 9 BOOK
-            </span>
-            <h2>Understand Tally.<br>Learn with confidence.</h2>
-            <p>सबै लेजर, बिल, गोडाउन, भौचर, VAT 13%, BoM, Payroll, Company Data Table र Balance Sheet Table सहित — एउटै सफा मोबाइल तथा डेस्कटप एपमा।</p>
-            <div class="hero-btns">
-              <button class="primary" type="button" onclick="openSession(1)">Start Session 1 →</button>
-              <button class="ghost" type="button" onclick="showPage('reports')">
-                <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
-                View Balance Sheet
-              </button>
-            </div>
+        <div class="hero-carousel" id="heroCarousel" aria-label="Featured Tally Guides">
+          <div class="hero-track" id="heroTrack">
+            <a class="hero-slide" href="index.html?session=4" onclick="event.preventDefault();openSession(4);">
+              <img src="banner1.jpg" alt="Tally Purchase &amp; Sales Learning Guide by Kiran Chettri">
+            </a>
+            <a class="hero-slide" href="index.html?session=9" onclick="event.preventDefault();openSession(9);">
+              <img src="banner2.jpg" alt="Tally Manufacturing Learning Guide by Kiran Chettri">
+            </a>
+            <a class="hero-slide" href="tally_ai_tutor.html?q=Tally%20%E0%A4%AE%E0%A4%BE%20Date%20%E0%A4%95%E0%A4%B8%E0%A4%B0%E0%A5%80%20Change%20%E0%A4%97%E0%A4%B0%E0%A5%8D%E0%A4%A8%E0%A5%87%3F">
+              <img src="banner3.jpg" alt="Tally मा Date कसरी Change गर्ने? Step-by-Step Guide">
+            </a>
+          </div>
+          <button class="hc-nav hc-prev" id="hcPrev" type="button" aria-label="Previous banner">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="hc-nav hc-next" id="hcNext" type="button" aria-label="Next banner">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="hc-dots" id="hcDots">
+            <button class="hc-dot active" type="button" data-slide="0" aria-label="Slide 1"></button>
+            <button class="hc-dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+            <button class="hc-dot" type="button" data-slide="2" aria-label="Slide 3"></button>
           </div>
         </div>
 
@@ -1343,11 +1387,11 @@ body.dark .sample-disclaimer { background: #3b0d14; border-color: #991b1b; color
         <div class="section-head"><h3>Quick access</h3></div>
         <div class="quick-grid">
           <button class="card quick" type="button" onclick="showPage('notes')">
-            <span class="stat-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            <span class="stat-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
             <span><strong>Browse Sessions</strong><small>All 17 chapters A-to-Z</small></span>
           </button>
           <button class="card quick" type="button" onclick="showPage('reports')">
-            <span class="stat-icon green"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg></span>
+            <span class="stat-icon green"><svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
             <span><strong>Balance Sheet</strong><small>Company data &amp; reports</small></span>
           </button>
           <button class="card quick" type="button" onclick="showPage('chat')">
@@ -1355,7 +1399,7 @@ body.dark .sample-disclaimer { background: #3b0d14; border-color: #991b1b; color
             <span><strong>Ask AI Tutor</strong><small>Offline Nepali &amp; English</small></span>
           </button>
           <button class="card quick" type="button" onclick="showPage('saved')">
-            <span class="stat-icon"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h2M10 9h2M14 9h2M18 9h0M6 13h12"/></svg></span>
+            <span class="stat-icon"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></svg></span>
             <span><strong>Shortcut Keys</strong><small>All Tally F-keys &amp; saved</small></span>
           </button>
         </div>
@@ -3658,38 +3702,6 @@ body.dark .sample-disclaimer { background: #3b0d14; border-color: #991b1b; color
         </div>
       </div>
 
-      <!-- ACTIVE SETTINGS LIST PAGE -->
-      <section class="page" id="settings">
-        <div class="heading">
-          <div>
-            <div class="eyebrow">PLATFORM CONFIGURATION</div>
-            <h1>ACTIVE SETTINGS LIST</h1>
-            <p>प्रत्येक सुविधाको स्थिति हेर्नुहोस् र आवश्यकता अनुसार ON/OFF गर्नुहोस्।</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="secondary" type="button" id="setEnableAll">Enable All</button>
-            <button class="secondary" type="button" id="setDisableAll">Disable All</button>
-            <button class="secondary" type="button" id="setResetDef">Reset to Default</button>
-            <button class="primary" type="button" id="setSaveBtn">Save Settings</button>
-          </div>
-        </div>
-
-        <div class="card" style="padding:14px 16px;margin-bottom:14px;">
-          <strong style="font-size:13.5px;">System Diagnostics &amp; Service Tests</strong>
-          <div class="diag-row" id="diagRow">
-            <span class="diag-pill" id="diagApi">API Connection: Ready (Local + NVIDIA)</span>
-            <span class="diag-pill" id="diagPdf">PDF Knowledge: 17 Sessions Loaded</span>
-            <span class="diag-pill" id="diagVoice">Voice Service: Checking…</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="secondary" type="button" id="testAiBtn">AI Service Test</button>
-            <button class="secondary" type="button" id="testVoiceBtn">Voice Service Test</button>
-          </div>
-        </div>
-
-        <div class="settings-grid" id="activeSettingsGrid"></div>
-      </section>
-
       <!-- Best Accounting Learning Place (Google Maps) -->
       <section class="place-card" id="learning-place">
         <div class="place-left">
@@ -5080,7 +5092,7 @@ ${contextText}`;
     fab.id = 'askAiFab';
     fab.className = 'ask-ai-fab';
     fab.href = 'tally_ai_tutor.html';
-    fab.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span>Ask AI Tutor</span>';
+    fab.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Ask AI Tutor</span>';
     document.body.appendChild(fab);
   }
 
@@ -5560,6 +5572,38 @@ ${contextText}`;
   followBtn.addEventListener('click', () => {
     setTimeout(() => pop.classList.remove('open'), 400);
   });
+})();
+</script>
+
+<script>
+(function() {
+  const track = document.getElementById('heroTrack');
+  const dotsWrap = document.getElementById('hcDots');
+  if (!track || !dotsWrap) return;
+  const total = track.children.length;
+  let idx = 0, timer = null, startX = 0;
+
+  function go(n) {
+    idx = (n + total) % total;
+    track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    dotsWrap.querySelectorAll('.hc-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => go(idx + 1), 5000);
+  }
+  document.getElementById('hcPrev')?.addEventListener('click', () => { go(idx - 1); startAuto(); });
+  document.getElementById('hcNext')?.addEventListener('click', () => { go(idx + 1); startAuto(); });
+  dotsWrap.addEventListener('click', e => {
+    const b = e.target.closest('[data-slide]');
+    if (b) { go(parseInt(b.dataset.slide, 10)); startAuto(); }
+  });
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); startAuto(); }
+  }, { passive: true });
+  startAuto();
 })();
 </script>
 

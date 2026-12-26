@@ -1,0 +1,22 @@
+{
+  "name": "Kiran Chettri Official — Tally Learning & AI Tutor",
+  "short_name": "Tally Learn",
+  "description": "Learn Tally ERP 9 & Tally Prime in Nepali and English with 17 practical sessions and Tally AI Tutor.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/kiran_logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/kiran_logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
