@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://tally-one-pied.vercel.app/sitemap.xml
+Disallow: /api/
+Disallow: /private/
+Sitemap: https://tallybykiran.vercel.app/sitemap.xml
