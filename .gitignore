@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vercel
+node_modules/
+googled6896405acd858e8 (5).html
